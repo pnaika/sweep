@@ -5,3 +5,5 @@ release/
 *.log
 .env
 .env.local
+.claude/
+client/.claude/
