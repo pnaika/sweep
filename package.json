@@ -1,8 +1,8 @@
 {
-  "name": "dupescan",
-  "version": "1.0.0",
+  "name": "sweep",
+  "version": "2.0.0",
   "private": true,
-  "description": "Local-first duplicate file scanner with preview and safe deletion",
+  "description": "Local-first digital cleaner — duplicate files, promo emails, and more",
   "main": "electron/main.js",
   "scripts": {
     "install:all": "npm install && npm install --prefix server && npm install --prefix client",
@@ -19,8 +19,8 @@
     "wait-on": "^7.2.0"
   },
   "build": {
-    "appId": "com.dupescan.app",
-    "productName": "DupeScan",
+    "appId": "com.sweep.app",
+    "productName": "Sweep",
     "directories": {
       "output": "release"
     },
@@ -43,7 +43,7 @@
       ]
     },
     "dmg": {
-      "title": "DupeScan"
+      "title": "Sweep"
     },
     "win": {
       "target": "nsis"

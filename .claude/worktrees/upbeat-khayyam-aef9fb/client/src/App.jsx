@@ -7,11 +7,18 @@ import { PickerView } from './components/PickerView.jsx';
 import { ScanningView } from './components/ScanningView.jsx';
 import { ResultsView } from './components/ResultsView.jsx';
 import { PreviewModal } from './components/PreviewModal.jsx';
+import { GmailView } from './components/GmailView.jsx';
 import { Toast } from './components/ui/Toast.jsx';
 import { ConfirmDialog } from './components/ui/ConfirmDialog.jsx';
 
+const TABS = [
+  { id: 'files', label: 'Files' },
+  { id: 'gmail', label: 'Gmail' },
+];
+
 export default function App() {
   const [home, setHome] = useState('');
+  const [tab, setTab] = useState('files');
   const [previewFiles, setPreviewFiles] = useState(null);
   const [pendingDelete, setPendingDelete] = useState(false);
   const { toast, showToast } = useToast();
@@ -53,42 +60,61 @@ export default function App() {
       <div className="app">
         <header className="header">
           <div className="logo">
-            DupeScan<span className="logo-dot">.</span>
+            Sweep<span className="logo-dot">.</span>
           </div>
+
+          <nav className="tab-nav">
+            {TABS.map(t => (
+              <button
+                key={t.id}
+                className={`tab-btn ${tab === t.id ? 'active' : ''}`}
+                onClick={() => setTab(t.id)}
+              >
+                {t.label}
+              </button>
+            ))}
+          </nav>
+
           <div className="tagline">
             {home ? `~ ${home}` : 'local · safe · reversible'}
           </div>
         </header>
 
         <main className="main">
-          {scan.view === 'picker' && (
-            <PickerView
-              folder={scan.folder}
-              setFolder={scan.setFolder}
-              exclusions={scan.exclusions}
-              setExclusions={scan.setExclusions}
-              onSubmit={scan.startScan}
-              error={scan.error}
-            />
+          {tab === 'files' && (
+            <>
+              {scan.view === 'picker' && (
+                <PickerView
+                  folder={scan.folder}
+                  setFolder={scan.setFolder}
+                  exclusions={scan.exclusions}
+                  setExclusions={scan.setExclusions}
+                  onSubmit={scan.startScan}
+                  error={scan.error}
+                />
+              )}
+              {scan.view === 'scanning' && scan.scanState && (
+                <ScanningView state={scan.scanState} />
+              )}
+              {scan.view === 'results' && scan.scanState && (
+                <ResultsView
+                  state={scan.scanState}
+                  selected={scan.selected}
+                  excludedFolders={scan.excludedFolders}
+                  onToggle={scan.toggleSelect}
+                  onToggleExcludeFolder={scan.toggleExcludeFolder}
+                  onSelectAllExceptKeeper={scan.selectAllExceptKeeper}
+                  onClearSet={scan.clearSetSelection}
+                  onDelete={handleDeleteRequest}
+                  onReveal={reveal}
+                  onPreview={setPreviewFiles}
+                  onReset={scan.reset}
+                />
+              )}
+            </>
           )}
-          {scan.view === 'scanning' && scan.scanState && (
-            <ScanningView state={scan.scanState} />
-          )}
-          {scan.view === 'results' && scan.scanState && (
-            <ResultsView
-              state={scan.scanState}
-              selected={scan.selected}
-              excludedFolders={scan.excludedFolders}
-              onToggle={scan.toggleSelect}
-              onToggleExcludeFolder={scan.toggleExcludeFolder}
-              onSelectAllExceptKeeper={scan.selectAllExceptKeeper}
-              onClearSet={scan.clearSetSelection}
-              onDelete={handleDeleteRequest}
-              onReveal={reveal}
-              onPreview={setPreviewFiles}
-              onReset={scan.reset}
-            />
-          )}
+
+          {tab === 'gmail' && <GmailView />}
         </main>
 
         {previewFiles && (

@@ -1,8 +1,8 @@
-# DupeScan
+# Sweep
 
-A fast, local-first duplicate file scanner with side-by-side preview and safe (Trash-based) deletion. Runs entirely on your machine — nothing leaves your computer.
+A local-first digital cleaner — duplicate files, promotional emails, and more. Runs entirely on your machine — nothing leaves your computer.
 
-![DupeScan screenshot](https://raw.githubusercontent.com/prashanthnaika/dupescan/main/docs/screenshot.png)
+![Sweep screenshot](https://raw.githubusercontent.com/prashanthnaika/dupescan/main/docs/screenshot.png)
 
 ## Features
 

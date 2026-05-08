@@ -1,0 +1,69 @@
+.folder-filter {
+  margin-bottom: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-elev);
+  overflow: hidden;
+}
+.folder-filter-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-soft);
+  background: var(--bg-elev-2);
+}
+.folder-filter-label { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); letter-spacing: 0.05em; text-transform: uppercase; }
+.folder-filter-hint { font-size: 12px; color: var(--text-faint); }
+.folder-filter-status {
+  padding: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--danger);
+  background: rgba(199, 92, 92, 0.08);
+  border-top: 1px solid rgba(199, 92, 92, 0.25);
+}
+
+.folder-tree { padding: 8px 0; max-height: 320px; overflow-y: auto; }
+
+.tree-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 8px;
+  min-height: 30px;
+}
+.tree-row:hover { background: var(--bg-elev-2); }
+.tree-row.excluded { background: rgba(199, 92, 92, 0.05); }
+
+.tree-row.depth-0 { padding-left: 8px; }
+.tree-row.depth-1 { padding-left: 24px; }
+.tree-row.depth-2 { padding-left: 40px; }
+.tree-row.depth-3 { padding-left: 56px; }
+.tree-row.depth-4 { padding-left: 72px; }
+.tree-row.depth-5 { padding-left: 88px; }
+.tree-row.depth-6 { padding-left: 104px; }
+
+.tree-expand {
+  width: 18px; height: 18px; flex-shrink: 0; font-size: 10px; color: var(--text-faint);
+  display: flex; align-items: center; justify-content: center; border-radius: 2px;
+  transition: color var(--transition-fast); background: none; border: none; cursor: pointer;
+}
+.tree-expand:hover { color: var(--text-dim); }
+
+.tree-toggle {
+  flex: 1; display: flex; align-items: center; gap: 7px;
+  font-family: var(--font-mono); font-size: 12px; color: var(--text-dim);
+  text-align: left; min-width: 0; padding: 3px 6px; border-radius: var(--radius-sm);
+  transition: all var(--transition-fast); background: none; border: none; cursor: pointer;
+}
+.tree-toggle:hover { color: var(--accent); }
+.tree-toggle.is-excluded { color: var(--danger); }
+
+.tree-toggle-icon { font-size: 13px; flex-shrink: 0; line-height: 1; }
+.tree-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+.tree-count { flex-shrink: 0; padding: 1px 5px; border-radius: 2px; background: var(--bg-elev-2); font-size: 10px; color: var(--text-faint); }
+.tree-toggle.is-excluded .tree-count { background: rgba(199, 92, 92, 0.15); color: var(--danger); }
+.tree-badge { flex-shrink: 0; padding: 1px 6px; border-radius: 2px; font-size: 10px; background: rgba(199, 92, 92, 0.15); color: var(--danger); border: 1px solid rgba(199, 92, 92, 0.3); letter-spacing: 0.03em; }
+.tree-badge.inherited { background: rgba(199, 92, 92, 0.07); color: rgba(199, 92, 92, 0.6); border-color: rgba(199, 92, 92, 0.2); }
+.tree-children { border-left: 1px solid var(--border-soft); margin-left: 17px; }
